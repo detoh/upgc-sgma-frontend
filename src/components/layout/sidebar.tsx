@@ -118,6 +118,14 @@ export default function Sidebar() {
       icon: <span>⚙️</span>,
       roles: ['ADMIN'],
     },
+        // 🆕 NOUVEL ITEM BILLING
+    {
+      label: 'Abonnement',
+      href: '/dashboard/billing',
+      icon: <span>💳</span>,
+      roles: ['ADMIN'],
+    },
+
     {
       label: 'Mon Espace',
       href: '/dashboard/mon-espace',
@@ -130,12 +138,26 @@ export default function Sidebar() {
       icon: <span>👤</span>,
       roles: ['MEMBRE'],
     },
+   
+    {
+      label: '💳 Validation paiements',
+      href: '/dashboard/billing/admin/valider',
+      icon: <span>✅</span>,
+      roles: ['__SUPER_ADMIN_ONLY__'],
+      superAdminOnly: true,
+    },
   ];
 
   const filteredItems = menuItems.filter(
-    (item) =>
-      !item.roles ||
-      (user && (user.role === 'SUPER_ADMIN' || item.roles.includes(user.role)))
+    (item) => {
+      // Lien spécial SUPER_ADMIN uniquement
+      if ((item as any).superAdminOnly) {
+        return user?.role === 'SUPER_ADMIN';
+      }
+      // Logique normale
+      return !item.roles || 
+        (user && (user.role === 'SUPER_ADMIN' || item.roles.includes(user.role)));
+    }
   );
 
   return (
