@@ -81,6 +81,12 @@ export default function LoginPage() {
           >
             {isLoading ? 'Connexion...' : 'Se connecter'}
           </button>
+          <p className="text-center text-sm text-gray-600 mt-4">
+            Pas encore de compte ?{' '}
+            <a href="/register" className="text-blue-600 hover:underline font-medium">
+              Créer l'espace de ma mutuelle
+            </a>
+          </p>
         </form>
 
         {/* Pied de page */}

@@ -146,6 +146,14 @@ export default function Sidebar() {
       roles: ['__SUPER_ADMIN_ONLY__'],
       superAdminOnly: true,
     },
+    
+    {
+      label: '🏢 Organisations',
+      href: '/dashboard/organisations',
+      icon: <span>🏢</span>,
+      roles: ['__SUPER_ADMIN_ONLY__'],
+      superAdminOnly: true,
+    },
   ];
 
   const filteredItems = menuItems.filter(
