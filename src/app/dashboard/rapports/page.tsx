@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import api from '@/lib/api';
+import ExportButtons from '@/components/export-buttons';
 
 type RapportType = 'financier' | 'cotisations' | 'prestations' | 'dons' | 'ag';
 
@@ -69,8 +70,7 @@ export default function RapportsPage() {
           Générez les rapports nécessaires pour les Assemblées Générales
         </p>
       </div>
-
-      {/* Onglets */}
+            {/* Onglets */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-2">
         <div className="flex flex-wrap gap-2">
           {tabs.map((tab) => (
@@ -137,13 +137,55 @@ export default function RapportsPage() {
             </>
           )}
 
-          <button
-            onClick={genererRapport}
-            disabled={loading}
-            className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50"
-          >
-            {loading ? 'Génération...' : 'Générer le rapport'}
-          </button>
+          <div className="flex gap-3 items-center">
+            <button
+              onClick={genererRapport}
+              disabled={loading}
+              className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50"
+            >
+              {loading ? 'Génération...' : 'Générer le rapport'}
+            </button>
+
+            {activeTab === 'financier' && (
+              <ExportButtons
+                pdfPath={`/rapports/financier/${annee}/pdf`}
+                excelPath={`/rapports/financier/${annee}/excel`}
+                nomFichier={`rapport-financier-${annee}`}
+              />
+            )}
+
+            {activeTab === 'ag' && (
+              <ExportButtons
+                pdfPath={`/rapports/financier/${annee}/pdf`}
+                excelPath={`/rapports/financier/${annee}/excel`}
+                nomFichier={`rapport-AG-${annee}`}
+              />
+            )}
+
+            {activeTab === 'cotisations' && (
+              <ExportButtons
+                pdfPath={`/rapports/cotisations/pdf?dateDebut=${dateDebut}&dateFin=${dateFin}`}
+                excelPath={`/rapports/cotisations/excel?dateDebut=${dateDebut}&dateFin=${dateFin}`}
+                nomFichier={`rapport-cotisations-${dateDebut}_a_${dateFin}`}
+              />
+            )}
+
+            {activeTab === 'prestations' && (
+              <ExportButtons
+                pdfPath={`/rapports/prestations/pdf?dateDebut=${dateDebut}&dateFin=${dateFin}`}
+                excelPath={`/rapports/prestations/excel?dateDebut=${dateDebut}&dateFin=${dateFin}`}
+                nomFichier={`rapport-prestations-${dateDebut}_a_${dateFin}`}
+              />
+            )}
+
+            {activeTab === 'dons' && (
+              <ExportButtons
+                pdfPath={`/rapports/dons/pdf?dateDebut=${dateDebut}&dateFin=${dateFin}`}
+                excelPath={`/rapports/dons/excel?dateDebut=${dateDebut}&dateFin=${dateFin}`}
+                nomFichier={`rapport-dons-${dateDebut}_a_${dateFin}`}
+              />
+            )}
+          </div>
         </div>
       </div>
 
@@ -525,6 +567,7 @@ export default function RapportsPage() {
               <span>Imprimer le rapport</span>
             </button>
           </div>
+
         </div>
       )}
     </div>

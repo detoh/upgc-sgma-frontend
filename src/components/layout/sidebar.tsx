@@ -106,6 +106,12 @@ export default function Sidebar() {
       icon: <span>📈</span>,
       roles: ['ADMIN', 'GESTIONNAIRE'],
     },
+        {
+      label: 'Etats Paiements',
+      href: '/dashboard/rapports/etats-paiements',
+      icon: <span>📈</span>,
+      roles: ['ADMIN', 'GESTIONNAIRE'],
+    },
     {
       label: 'Utilisateurs',
       href: '/dashboard/utilisateurs',
