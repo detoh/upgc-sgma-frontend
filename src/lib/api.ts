@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -10,7 +10,6 @@ const api = axios.create({
 // Intercepteur pour ajouter le token JWT
 api.interceptors.request.use((config) => {
   if (typeof window !== 'undefined') {
-    // ✅ Utiliser 'access_token' (même clé que auth-store.ts)
     const token = localStorage.getItem('access_token');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
@@ -24,7 +23,6 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401 && typeof window !== 'undefined') {
-      // ✅ Utiliser la bonne clé pour supprimer
       localStorage.removeItem('access_token');
       localStorage.removeItem('user');
       window.location.href = '/login';
