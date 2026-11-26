@@ -12,6 +12,7 @@ interface MenuItem {
   icon: React.ReactNode;
   roles?: string[];
   badge?: number;
+  
 }
 
 export default function Sidebar() {
@@ -150,7 +151,7 @@ export default function Sidebar() {
       href: '/dashboard/billing/admin/valider',
       icon: <span>✅</span>,
       roles: ['__SUPER_ADMIN_ONLY__'],
-      superAdminOnly: true,
+      
     },
     
     {
@@ -158,7 +159,7 @@ export default function Sidebar() {
       href: '/dashboard/organisations',
       icon: <span>🏢</span>,
       roles: ['__SUPER_ADMIN_ONLY__'],
-      superAdminOnly: true,
+      
     },
   ];
 
