@@ -210,6 +210,33 @@ export default function MembresPage() {
     }
   };
 
+  const handleExportExcel = async () => {
+    try {
+      const token = localStorage.getItem('token'); // ou votre méthode de récupération du token
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://upgc-sgma-backend-production.up.railway.app';
+      
+      const response = await fetch(`${API_URL}/membres/export/excel`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      
+      if (!response.ok) throw new Error('Erreur export');
+      
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `etat_paiements_${new Date().toISOString().split('T')[0]}.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch (error) {
+      console.error('Erreur export:', error);
+      alert('Erreur lors de l\'export');
+    }
+  };
   return (
     <div className="space-y-6">
       {/* En-tête */}
@@ -234,6 +261,7 @@ export default function MembresPage() {
           <span>📥</span>
           <span>Importer</span>
         </button>
+
       </div>
 
       {/* Filtres */}

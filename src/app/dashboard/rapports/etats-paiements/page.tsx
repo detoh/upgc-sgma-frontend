@@ -78,7 +78,23 @@ export default function EtatsPaiementsPage() {
   const handlePrint = () => {
     window.print();
   };
-
+  const handleExportExcel = async () => {
+    try {
+      const response = await api.get(`/rapports/etats-paiements/excel?annee=${annee}`, {
+        responseType: 'blob',
+      });
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `etat-paiements-${annee}.xlsx`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (err: any) {
+      setError(err.response?.data?.message || "Erreur lors de l'export Excel");
+    }
+  };
   return (
     <>
       {/* Styles d'impression */}
@@ -148,6 +164,15 @@ export default function EtatsPaiementsPage() {
               >
                 <span>🖨️</span>
                 <span>Imprimer / PDF</span>
+              </button>
+            )}
+            {rapport && (
+              <button
+                onClick={handleExportExcel}
+                className="px-6 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center gap-2 transition-colors"
+              >
+                <span>📊</span>
+                <span>Export Excel</span>
               </button>
             )}
           </div>

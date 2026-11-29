@@ -17,7 +17,7 @@ export default function LoginPage() {
 
     try {
       await login(email, motDePasse);
-      toast.success('Connexion réussie', 'Bienvenue sur UPGC Mutuelle !');
+      toast.success('Connexion réussie', 'Bienvenue sur SGMA Mutuelle !');
       router.push('/dashboard');
     } catch (err: any) {
       setError(err.message);
@@ -33,7 +33,7 @@ export default function LoginPage() {
           <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
             <span className="text-white text-2xl font-bold">U</span>
           </div>
-          <h1 className="text-2xl font-bold text-gray-800">MUDP-UPGC</h1>
+          <h1 className="text-2xl font-bold text-gray-800">SGMA-M</h1>
           <p className="text-gray-500 mt-2">Connectez-vous à votre espace</p>
         </div>
 
@@ -91,7 +91,7 @@ export default function LoginPage() {
 
         {/* Pied de page */}
         <p className="text-center text-sm text-gray-400 mt-6">
-          © 2026 UPGC Mutuelle. Tous droits réservés.
+          © 2026 SGMA Mutuelle. Tous droits réservés.
         </p>
       </div>
     </div>
