@@ -37,19 +37,19 @@ export default function MembreEditModal({ isOpen, onClose, onSuccess, membreId }
       const response = await api.get(`/membres/${membreId}`);
       const membre = response.data;
       setFormData({
-        nom: membre.nom,
-        prenom: membre.prenom,
-        sexe: membre.sexe,
-        dateNaissance: membre.dateNaissance.split('T')[0],
+        nom: membre.nom || '',
+        prenom: membre.prenom || '',
+        sexe: membre.sexe || 'M',
+        dateNaissance: membre.dateNaissance ? membre.dateNaissance.split('T')[0] : '',
         profession: membre.profession || '',
         adresse: membre.adresse || '',
         telephone: membre.telephone || '',
         email: membre.email || '',
-        dateAdhesion: membre.dateAdhesion.split('T')[0],
-        statut: membre.statut,
+        dateAdhesion: membre.dateAdhesion ? membre.dateAdhesion.split('T')[0] : '',
+        statut: membre.statut || 'ACTIF',
       });
-    } catch (err) {
-      setError('Erreur lors du chargement du membre');
+    } catch (err: any) {
+      setError(err.response?.data?.message || err.message || 'Erreur lors du chargement du membre');
     }
   };
 
